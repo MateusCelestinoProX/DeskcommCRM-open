@@ -226,7 +226,7 @@ function initStrands(ctn, opts = {}) {
   const dispersion = opts.dispersion ?? 1;
   const glassSize = opts.glassSize ?? 1;
 
-  const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true });
+  const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: false , powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.clearColor(0, 0, 0, 0);
   gl.enable(gl.BLEND);
@@ -348,9 +348,9 @@ function initSideRays(ctn, opts = {}) {
   const opacity = opts.opacity ?? 1.0;
 
   const renderer = new Renderer({
-    dpr: Math.min(window.devicePixelRatio, 2),
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65),
     alpha: true
-  });
+  , antialias: false, powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
   gl.canvas.style.height = '100%';
@@ -447,7 +447,7 @@ void main() {
 
   const updateSize = () => {
     if (!ctn || !renderer) return;
-    renderer.dpr = Math.min(window.devicePixelRatio, 2);
+    renderer.dpr = ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65);
     const w = ctn.clientWidth || window.innerWidth;
     const h = ctn.clientHeight || window.innerHeight;
     renderer.setSize(w, h);
@@ -590,13 +590,13 @@ function initPlasmaWave(ctn, opts = {}) {
 
   const renderer = new Renderer({
     alpha: true,
-    dpr: Math.min(window.devicePixelRatio, 1.5),
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65),
     antialias: false,
     depth: false,
     stencil: false,
     premultipliedAlpha: false,
     preserveDrawingBuffer: false,
-    powerPreference: 'high-performance'
+    powerPreference: 'low-power'
   });
 
   const gl = renderer.gl;
@@ -862,8 +862,8 @@ function initFerrofluid(ctn, opts = {}) {
   const renderer = new Renderer({
     dpr: window.devicePixelRatio || 1,
     alpha: true,
-    antialias: true
-  });
+    antialias: false
+  , powerPreference: 'low-power'});
   const gl = renderer.gl;
   const canvas = gl.canvas;
   gl.clearColor(0, 0, 0, 0);
@@ -1105,9 +1105,9 @@ function initSoftAurora(ctn, opts = {}) {
   const mouseInfluence = opts.mouseInfluence ?? 0.25;
 
   const renderer = new Renderer({
-    dpr: Math.min(window.devicePixelRatio, 2),
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65),
     alpha: true
-  });
+  , antialias: false, powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
   gl.canvas.style.height = '100%';
@@ -1327,7 +1327,7 @@ function initDither(ctn, opts = {}) {
   const enableMouse = opts.enableMouseInteraction ?? true;
   const mouseRadius = opts.mouseRadius ?? 0.3;
 
-  const renderer = new Renderer({ alpha: true, antialias: true });
+  const renderer = new Renderer({ alpha: true, antialias: false , powerPreference: 'low-power'});
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
   gl.canvas.style.height = '100%';
@@ -1498,9 +1498,9 @@ function initDarkVeil(ctn, opts = {}) {
   const resolutionScale = opts.resolutionScale ?? 1;
 
   const renderer = new Renderer({
-    dpr: Math.min(window.devicePixelRatio, 2),
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65),
     alpha: true
-  });
+  , antialias: false, powerPreference: 'low-power'});
 
   const gl = renderer.gl;
   gl.canvas.style.width = '100%';
@@ -1796,14 +1796,14 @@ function initAcidSquares(ctn, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
-  });
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65)
+  , powerPreference: 'low-power'});
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.display = 'block';
   ctn.appendChild(canvas);
 
   const geometry = new Triangle(gl);
-  const uStepsVal = detail === 'low' ? 20 : detail === 'high' ? 48 : 32;
+  const uStepsVal = detail === 'low' ? 16 : detail === 'high' ? 30 : 24;
 
   const vert = `#version 300 es
   in vec2 position; void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
@@ -1832,7 +1832,7 @@ function initAcidSquares(ctn, opts = {}) {
     float spread = clamp(uSpread, 0.05, 0.6); float stepSize = max(uStepSize, 0.0005);
     float glowGain = max(uGlow, 0.0); vec3 tOffset = vec3(0.0, dent, travel);
     vec3 p = vec3(0.0); float s = 0.0; float glow = 0.0;
-    for (int i = 0; i < 64; i++) {
+    for (int i = 0; i < 32; i++) {
       if (float(i) >= uSteps) break;
       p += vec3(dir * s, s); vec3 q = p + tOffset;
       s += density - length(q.xz) + length(ceil(q).xy);
@@ -1931,8 +1931,8 @@ function initWebThreads(ctn, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
-  });
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65)
+  , powerPreference: 'low-power'});
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.display = 'block';
   ctn.appendChild(canvas);
@@ -2180,8 +2180,8 @@ function initMoltenMetal(ctn, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
-  });
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65)
+  , powerPreference: 'low-power'});
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.display = 'block';
   ctn.appendChild(canvas);
@@ -2293,8 +2293,8 @@ function initTopography(ctn, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
-  });
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65)
+  , powerPreference: 'low-power'});
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.display = 'block';
   ctn.appendChild(canvas);
@@ -2440,8 +2440,8 @@ function initLightTunnel(ctn, opts = {}) {
 
   const renderer = new Renderer({
     webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false,
-    dpr: Math.min(window.devicePixelRatio || 1, 2)
-  });
+    dpr: ((typeof window !== 'undefined' && window.devicePixelRatio > 1.5) ? 0.5 : 0.65)
+  , powerPreference: 'low-power'});
   const gl = renderer.gl; gl.clearColor(0, 0, 0, 0);
   const canvas = gl.canvas; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.display = 'block';
   ctn.appendChild(canvas);

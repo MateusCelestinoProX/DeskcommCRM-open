@@ -2993,8 +2993,8 @@
   position: relative !important;
   z-index: 20 !important;
   background-color: rgba(14, 18, 36, 0.48) !important;
-  backdrop-filter: blur(32px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
   border-color: rgba(255, 255, 255, 0.20) !important;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
@@ -3030,8 +3030,8 @@
   position: relative !important;
   z-index: 10 !important;
   background-color: rgba(15, 20, 42, 0.45) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(20px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
@@ -3051,8 +3051,8 @@
 [data-theme="mcp-os-multi"] main:has([data-inbox-page]),
 [data-theme="mcp-os-multi"] main:has([data-realtime-status]) {
   background-color: rgba(15, 20, 44, 0.58) !important;
-  backdrop-filter: blur(48px) saturate(190%) contrast(105%) !important;
-  -webkit-backdrop-filter: blur(48px) saturate(190%) contrast(105%) !important;
+  backdrop-filter: blur(20px) saturate(190%) contrast(105%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) contrast(105%) !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
@@ -3061,15 +3061,15 @@
 [data-theme="mcp-os-multi"] [data-inbox-page] > div,
 [data-theme="mcp-os-multi"] [data-realtime-status] > div {
   background-color: rgba(255, 255, 255, 0.04) !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 [data-theme="mcp-os-multi"] [data-inbox-page] .bg-background {
   background-color: rgba(255, 255, 255, 0.03) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
 }
 
 /* Divisores internos do Inbox */
@@ -3185,7 +3185,7 @@
 /* Ficha do Contato (CRMSidePanel no Inbox) */
 [data-theme="mcp-os-multi"] [data-inbox-page] aside {
   background-color: rgba(255, 255, 255, 0.04) !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
   border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
 }
 
@@ -3247,8 +3247,8 @@
 [data-theme="mcp-os-multi"] [data-slot="card"],
 [data-theme="mcp-os-multi"] .card {
   background-color: rgba(24, 32, 64, 0.50) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
@@ -3257,8 +3257,8 @@
 [data-theme="mcp-os-multi"] [role="dialog"],
 [data-theme="mcp-os-multi"] [data-radix-popper-content-wrapper] > div {
   background-color: rgba(16, 22, 46, 0.85) !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border-color: rgba(255, 255, 255, 0.24) !important;
   color: #ffffff !important;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
